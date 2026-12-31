@@ -1,7 +1,7 @@
 local Mod = HudHelperExample
 local emptyShaderName = "HudHelperEmptyShader"
 
-local VERSION = 1.18 -- (v1.1.8) do not modify
+local VERSION = 1.19 -- (v1.1.9) do not modify
 local game = Game()
 local itemConfig = Isaac.GetItemConfig()
 
@@ -985,7 +985,9 @@ local function InitFunctions()
 			return
 		end
 
-		if game:GetRoom():GetRenderMode() == RenderMode.RENDER_WATER_REFLECT then
+		local renderMode = game:GetRoom():GetRenderMode()
+
+		if not (renderMode == RenderMode.RENDER_NORMAL or renderMode == RenderMode.RENDER_WATER_ABOVE) then
 			return
 		end
 
