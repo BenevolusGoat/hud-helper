@@ -985,7 +985,9 @@ local function InitFunctions()
 			return
 		end
 
-		if game:GetRoom():GetRenderMode() == RenderMode.RENDER_WATER_REFLECT then
+		local renderMode = game:GetRoom():GetRenderMode()
+
+		if not (renderMode == RenderMode.RENDER_NORMAL or renderMode == RenderMode.RENDER_WATER_ABOVE) then
 			return
 		end
 
